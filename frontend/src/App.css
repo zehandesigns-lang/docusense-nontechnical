@@ -1,0 +1,894 @@
+.page {
+  width: 100%;
+  min-height: 100vh;
+  background: #f8f8f8;
+  display: flex;
+}
+
+/* ─── Left Navigation ─────────────────────────────────────────────────────── */
+
+.leftNav {
+  width: 240px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  border-right: 1px solid #e8eaed;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 16px 24px;
+  box-sizing: border-box;
+  gap: 28px;
+  overflow-y: auto;
+}
+
+.leftNavBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px;
+}
+
+.leftNavLogoMark {
+  flex-shrink: 0;
+}
+
+.leftNavBrandName {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1a1a;
+  letter-spacing: -0.02em;
+}
+
+.leftNavSection {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.leftNavSectionLabel {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.28);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  padding: 0 12px;
+  margin-bottom: 2px;
+}
+
+.leftNavItems {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.leftNavItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: background 0.15s ease;
+}
+
+.leftNavItem:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.leftNavItem--active {
+  background: rgba(74, 104, 240, 0.08);
+}
+
+.leftNavItem--active:hover {
+  background: rgba(74, 104, 240, 0.11);
+}
+
+.leftNavIcon {
+  color: rgba(0, 0, 0, 0.38);
+  flex-shrink: 0;
+  transition: color 0.15s ease;
+}
+
+.leftNavItem--active .leftNavIcon {
+  color: #4a68f0;
+}
+
+.leftNavItemLabel {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.52);
+  line-height: 1.3;
+  transition: color 0.15s ease;
+}
+
+.leftNavItem--active .leftNavItemLabel {
+  color: #4a68f0;
+  font-weight: 600;
+}
+
+.leftNavFooter {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #f0f1f3;
+}
+
+.leftNavReset {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  background: transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.4);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.leftNavReset:hover {
+  background: rgba(0, 0, 0, 0.04);
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.leftNavReset svg {
+  color: inherit;
+  flex-shrink: 0;
+}
+
+/* ─── Main & Canvas ────────────────────────────────────────────────────────── */
+
+.main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  min-height: 100vh;
+}
+
+.canvas {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1512px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.canvas--drag::after {
+  content: '';
+  position: absolute;
+  inset: 16px;
+  border: 2px dashed rgba(74, 104, 240, 0.45);
+  border-radius: 20px;
+  pointer-events: none;
+  animation: fadeIn 0.15s ease both;
+}
+
+/* ─── Coming Soon ──────────────────────────────────────────────────────────── */
+
+.comingSoonView {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 100vh;
+}
+
+.comingSoonIcon {
+  margin-bottom: 4px;
+  opacity: 0.9;
+}
+
+.comingSoonTitle {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.14);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.comingSoonSub {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.22);
+  margin: 0;
+}
+
+/* ─── Upload stage ─────────────────────────────────────────────────────────── */
+
+.dropInput {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.uploadContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 48px 24px;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 100vh;
+}
+
+.idleMark {
+  width: 377px;
+  height: 197px;
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+.idleMark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.uploadControls {
+  width: 377px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  animation: fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.uploadBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 32px;
+  background: #4a68f0;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+  box-shadow: 0 2px 12px rgba(74, 104, 240, 0.3);
+}
+
+.uploadBtn:hover {
+  background: #3d5ae0;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 18px rgba(74, 104, 240, 0.38);
+}
+
+.uploadBtn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(74, 104, 240, 0.25);
+}
+
+.uploadBtnIcon {
+  width: 20px;
+  height: 20px;
+  filter: brightness(0) invert(1);
+}
+
+.uploadHint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.dropHintLabel {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.32);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.dropPills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.docPill {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(218, 218, 218, 0.9);
+  color: rgba(0, 0, 0, 0.55);
+  padding: 5px 12px;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.docPill--done {
+  background: rgba(74, 104, 240, 0.08);
+  border-color: rgba(74, 104, 240, 0.35);
+  color: #4a68f0;
+}
+
+/* ─── Analyze stage ────────────────────────────────────────────────────────── */
+
+.analyzeContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 40px 24px;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 100vh;
+}
+
+.analyzeStage {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+/* ─── Scanner ──────────────────────────────────────────────────────────────── */
+
+.scanner {
+  width: 300px;
+  height: 240px;
+  background: #131313;
+  border-radius: 38px;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scanner--exit {
+  opacity: 0;
+  transform: scale(0.92);
+  pointer-events: none;
+}
+
+.scannerDoc {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 262px;
+  height: 185px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.scannerDocInner {
+  width: 100%;
+  height: 100%;
+  animation: scanDocEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.scannerDoc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes scanDocEnter {
+  from { opacity: 0; transform: scale(0.88); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.scanLine {
+  position: absolute;
+  left: 18px;
+  top: 80px;
+  width: 266px;
+  height: 7px;
+  background: #7aedfb;
+  border-radius: 99px;
+  opacity: 0.9;
+  transform: translateY(0);
+  box-shadow: 0 0 12px 4px rgba(122, 237, 251, 0.55), 0 0 4px 2px rgba(122, 237, 251, 0.85);
+}
+
+.scanLine--active {
+  animation: scan 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes scan {
+  from { transform: translateY(-8px); }
+  to   { transform: translateY(112px); }
+}
+
+/* ─── Right strip & analyze tray ──────────────────────────────────────────── */
+
+.rightStrip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 80px 0 24px;
+  overflow: hidden;
+  animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.rightStrip::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  background: linear-gradient(to right, transparent, #f8f8f8);
+  pointer-events: none;
+}
+
+.rightThumb {
+  flex-shrink: 0;
+  opacity: 0.45;
+  height: 120px;
+  width: 170px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.rightThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.analyzeTray {
+  display: flex;
+  gap: 96px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+/* ─── AnalyzeCard ──────────────────────────────────────────────────────────── */
+
+.aCard {
+  width: 153px;
+  height: 202px;
+  position: relative;
+}
+
+.aThumbWrap {
+  width: 153px;
+  height: 105px;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 3px 5px 8.1px rgba(0, 0, 0, 0.1);
+}
+
+.aThumbWrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.aSkeleton {
+  position: absolute;
+  left: 0;
+  top: 42px;
+  width: 125px;
+  height: 162px;
+  background: #fff;
+  border: 1px solid #cfd2db;
+  border-radius: 18px;
+  margin-left: -6px;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 20px;
+  gap: 8px;
+}
+
+.skLine {
+  height: 8px;
+  background: #cfd2db;
+  border-radius: 21px;
+  transform-origin: left center;
+}
+
+.skLine--w1 { width: 85px; }
+.skLine--w2 { width: 58px; }
+.skLine--w3 { width: 72px; }
+
+.aCard--pending {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.aCard--active {
+  animation: cardEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.aCard--active .aThumbWrap {
+  visibility: hidden;
+}
+
+.aCard--active .aSkeleton {
+  border-color: rgba(122, 237, 251, 0.5);
+  box-shadow: 0 0 16px rgba(122, 237, 251, 0.12);
+  animation: skPulse 1.3s ease-in-out 1.2s infinite alternate;
+}
+
+.aCard--active .skLine {
+  transform: scaleX(0);
+}
+
+.aCard--active .skLine:nth-child(1) {
+  animation: skDraw 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+.aCard--active .skLine:nth-child(2) {
+  animation: skDraw 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards;
+}
+.aCard--active .skLine:nth-child(3) {
+  animation: skDraw 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards;
+}
+.aCard--active .skLine:nth-child(4) {
+  animation: skDraw 0.4s cubic-bezier(0.16, 1, 0.3, 1) 1.25s forwards;
+}
+
+.aCard--done .aThumbWrap {
+  visibility: visible;
+  animation: thumbDrop 0.6s cubic-bezier(0.34, 1.18, 0.64, 1) both;
+}
+
+.aCard--done .aSkeleton {
+  border-color: rgba(74, 104, 240, 0.25);
+  box-shadow: none;
+}
+
+.aCardData {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.aCardRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.aCardLabel {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.38);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.aCardVal {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.82);
+}
+
+/* ─── Reset FAB ────────────────────────────────────────────────────────────── */
+
+.resetFab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(207, 210, 219, 0.9);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* ─── Keyframes ────────────────────────────────────────────────────────────── */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes cardEnter {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes skDraw {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes skPulse {
+  from { opacity: 1; }
+  to   { opacity: 0.65; }
+}
+
+@keyframes thumbDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-72px) scale(1.55);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.scanner:not(.scanner--exit) {
+  animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ─── Cross-Verify Panel ───────────────────────────────────────────────────── */
+
+.cvPanel {
+  width: min(1040px, 100%);
+  padding: 32px 24px;
+  box-sizing: border-box;
+  align-self: center;
+  animation: cvPanelEnter 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes cvPanelEnter {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.cvTable {
+  background: #fff;
+  border: 1px solid #e8eaed;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 2px 24px rgba(0, 0, 0, 0.08);
+}
+
+.cvRow {
+  display: flex;
+  border-bottom: 1px solid #f0f1f3;
+  position: relative;
+}
+
+.cvRow:last-child { border-bottom: none; }
+
+.cvRow--header { background: #fafafa; }
+
+.cvRow--active { background: rgba(74, 104, 240, 0.025); }
+
+.cvRow--active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: #4a68f0;
+  animation: activePulse 1.4s ease-in-out infinite;
+}
+
+.cvCell {
+  padding: 18px 24px;
+  border-right: 1px solid #f0f1f3;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+.cvCell:last-child { border-right: none; }
+
+.cvCell--corner {
+  width: 180px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+}
+
+.cvCornerLabel {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.28);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.cvCell--docHeader {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.cvDocThumb {
+  width: 140px;
+  height: 88px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e8eaed;
+  background: #f5f5f5;
+}
+
+.cvDocThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cvDocLabel {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+.cvCell--fieldLabel {
+  width: 180px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cvFieldName {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.cvCell--data {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+}
+
+.cvCell.cvCell--mismatch {
+  background: rgba(251, 191, 36, 0.06);
+  border-right-color: rgba(217, 119, 6, 0.15);
+}
+
+.cvRaw {
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.82);
+  line-height: 1.4;
+}
+
+.cvNorm {
+  font-size: 12px;
+  font-weight: 500;
+  color: #4a68f0;
+}
+
+.cvBadge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  width: fit-content;
+  letter-spacing: 0.01em;
+  animation: badgeAppear 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cvBadge--ok {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.cvBadge--warn {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.cvInsightRow {
+  display: flex;
+  background: #fafafa;
+}
+
+.cvInsightCell {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 24px;
+}
+
+.cvInsightBulb {
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.cvInsightText {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.5);
+  line-height: 1.55;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+@keyframes activePulse {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 1; }
+}
+
+/* ─── Shimmer status line ──────────────────────────────────────────────────── */
+
+.cvStatusLine {
+  margin-top: 22px;
+  text-align: center;
+}
+
+.cvStatusText {
+  display: inline-block;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.15) 0%,
+    rgba(0, 0, 0, 0.15) 30%,
+    rgba(0, 0, 0, 0.72) 50%,
+    rgba(0, 0, 0, 0.15) 70%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmerText 1.9s ease-in-out infinite;
+}
+
+@keyframes shimmerText {
+  0%   { background-position: 150% center; }
+  100% { background-position: -150% center; }
+}
+
+@keyframes badgeAppear {
+  from { opacity: 0; transform: scale(0.8) translateY(2px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
